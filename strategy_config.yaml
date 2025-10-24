@@ -1,0 +1,57 @@
+# ===================================================================
+# TRADING BOT CONFIGURATION
+# ===================================================================
+
+# -- General trading parameters
+trading_parameters:
+  start_time: "10:00"
+  end_time: "15:15"
+  quantity: 1500
+  exchange: "NFO"
+  product: "MIS"
+  max_order_quantity: 1500  # Maximum quantity per order (20 lots × 75 shares = 1500)
+  lot_size: 75  # Lot size for Nifty options (75 for Nifty, 15 for Bank Nifty)
+
+# -- Timeframes for analysis
+timeframes:
+  trading_candle: "minute"
+  trend_candle: "3minute"
+
+# -- Update loop intervals
+update_intervals:
+  fast_loop_seconds: 15
+  slow_loop_seconds: 90 # 2 minutes
+
+# -- Trading symbols
+symbols:
+  call_symbol: "NIFTY25OCT25800CE"
+  put_symbol:  "NIFTY25OCT26000PE"
+
+# -- Strategy-specific parameters
+strategy_parameters:
+  ema:
+    short_period: 21
+    long_period: 55
+  rsi:
+    period: 14
+    overbought_level: 75
+  slope:
+    period: 20  # Number of candles to analyze for price slope calculation
+  consecutive_ema_exit:
+    num_candles: 2  # Number of consecutive candles closing below EMA to trigger exit
+    ema_type: "ema_long"  # Type of EMA to use: "ema_long" or "ema_short"
+
+# -- Risk Management and Exit Strategy
+exit_strategy:
+  profit_target_pct: 50.0
+  stop_loss_pct: 15.0
+  trailing_stop_loss:
+    activation_pct: 15.0
+    trail_pct: 12.0
+
+# -- Re-entry Strategy after an Exit
+re_entry_strategy:
+  # Set to true to enable taking a new trade in the same symbol after an exit.
+  enabled: true
+  # Number of minutes to wait before a new entry is allowed after an exit.
+  re_entry_wait_minutes: 15

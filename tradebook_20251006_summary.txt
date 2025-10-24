@@ -1,0 +1,8 @@
+TRADEBOOK SUMMARY STATISTICS
+==================================================
+Total PnL: Rs.101.25
+Total Trades: 4
+Winning Trades: 1
+Losing Trades: 3
+Win Rate: 25.0%
+Average PnL per Trade: Rs.25.31
