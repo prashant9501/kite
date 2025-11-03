@@ -32,7 +32,7 @@ class KiteHandler:
         instrument = f"{exchange}:{symbol}"
         return self.kite.quote(instrument)[instrument]['instrument_token']
 
-    def get_historical_data(self, instrument_token: int, interval: str, days_ago: int = 10) -> list:
+    def get_historical_data(self, instrument_token: int, interval: str, days_ago: int = 5) -> list:
         """ Fetches historical data for a given instrument token. """
         to_date = datetime.datetime.now()
         from_date = to_date - datetime.timedelta(days=days_ago)

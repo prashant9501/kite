@@ -274,13 +274,13 @@ def check_indicator_exits(trading_df: pd.DataFrame, trend_df: pd.DataFrame, exit
     
     # 3. Indicator-based exits
     if rsi_exit_signal == "SELL":
-        exit_tags.append("RSI")
+        exit_tags.append("RSI_DEC")
     
     if not is_trading_bullish:
         exit_tags.append("EMA_CO")
     
-    if candles_close_below_ema == "SELL":
-        exit_tags.append("Cons_EMA")
+    # if candles_close_below_ema == "SELL":
+    #     exit_tags.append("Cons_EMA")
     
     # 4. Negative Slope Exit (price momentum reversal)
     if not slope_positive:
